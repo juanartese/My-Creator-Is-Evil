@@ -69,6 +69,7 @@ public class ImanInteractivo : MonoBehaviour
                 indicadorCaja.material = materialDisponible;
             }
         }
+        posicionEnMano = new Vector3(-1.2f, 3.7f, 0f);
     }
 
     private void Update()
