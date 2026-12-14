@@ -26211,7 +26211,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2891074997309094772, guid: a851fc9cd25f5c942862389750f5b512, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 26.7
+      value: 100.3
       objectReference: {fileID: 0}
     - target: {fileID: 2891074997309094772, guid: a851fc9cd25f5c942862389750f5b512, type: 3}
       propertyPath: m_LocalPosition.y
@@ -46946,6 +46946,14 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 670448153}
+    - target: {fileID: 3136290404436205460, guid: 6729c50769627844586ce4b6fd592429, type: 3}
+      propertyPath: shortAttackTimer
+      value: 0.35
+      objectReference: {fileID: 0}
+    - target: {fileID: 3136290404436205460, guid: 6729c50769627844586ce4b6fd592429, type: 3}
+      propertyPath: shortAttackCounter
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 5227266187369820847, guid: 6729c50769627844586ce4b6fd592429, type: 3}
       propertyPath: m_Name
       value: EnemigoArea (1)
@@ -46989,6 +46997,14 @@ PrefabInstance:
     - target: {fileID: 5452078352506392505, guid: 6729c50769627844586ce4b6fd592429, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6101083020075129463, guid: 6729c50769627844586ce4b6fd592429, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.15
+      objectReference: {fileID: 0}
+    - target: {fileID: 6525175639732122689, guid: 6729c50769627844586ce4b6fd592429, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.15
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

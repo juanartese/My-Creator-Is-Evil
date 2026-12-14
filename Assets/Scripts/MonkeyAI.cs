@@ -1,5 +1,7 @@
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
+using static UnityEditor.ShaderGraph.Internal.KeywordDependentCollection;
 
 // THE UPGRADE: Added IDamageable so the bullet can hurt it!
 public class MonkeyAI : MonoBehaviour, IDamageable
@@ -17,14 +19,22 @@ public class MonkeyAI : MonoBehaviour, IDamageable
     public Transform player;
     public float activeDistance = 25f;
     public float attackRange = 10f;
+    public float distance;
 
     [Header("Attack Sequence")]
-    public GameObject attackType;
-    public Transform shotPoint;
+    public GameObject attackType1;
+    public GameObject attackType2;
+    public Transform shotPoint0;
+    public Transform shotPoint1;
+    public Transform shotPoint2;
+    public bool attacked;
+    public int attackSide = 0;
     public float jumpForce = 10f;
     public float delay = 2f;      // Time between attacks
     public float execTime = 0.5f; // Hang time before shooting
     public float duration = 1f;   // Recovery time after shooting
+    public float shortAttackCounter;
+    public float shortAttackTimer;
 
     [Header("Drops")]
     public GameObject pickupPrefab; 
@@ -52,7 +62,7 @@ public class MonkeyAI : MonoBehaviour, IDamageable
         // If the monkey is currently in the middle of a jump attack, don't let it walk.
         if (isAttacking || player == null) return;
 
-        float distance = Vector3.Distance(transform.position, player.position);
+        distance = Vector3.Distance(transform.position, player.position);
 
         if (distance < activeDistance)
         {
@@ -101,15 +111,15 @@ public class MonkeyAI : MonoBehaviour, IDamageable
                 if (anim != null) anim.CrossFade("MonkeyJump", 0.1f);
 
                 // Jump
-                rb.linearVelocity = new Vector3(rb.linearVelocity.x, jumpForce, rb.linearVelocity.z);
+                rb.linearVelocity = new Vector3(rb.linearVelocity.x, jumpForce, rb.linearVelocity.z) + (transform.forward * 100);
 
                 // Wait while in the air
                 yield return new WaitForSeconds(execTime);
 
                 // Shoot the projectile
-                if (attackType != null && shotPoint != null)
+                if (attackType1 != null && shotPoint0 != null)
                 {
-                    Instantiate(attackType, shotPoint.position, shotPoint.rotation);
+                    Instantiate(attackType1, shotPoint0.position, shotPoint0.rotation);
                 }
 
                 // PUT ARMS BACK DOWN IMMEDIATELY AFTER SHOOTING!
@@ -134,17 +144,32 @@ public class MonkeyAI : MonoBehaviour, IDamageable
             if (player != null && Vector3.Distance(transform.position, player.position) < activeDistance)
             {
                 // Lock movement
-                isAttacking = true;
+                
 
                 if (anim != null) anim.CrossFade("MonkeyStomp", 0.1f);
 
                 // Wait while in the air
-                yield return new WaitForSeconds(execTime);
+                shortAttackCounter = 4;
 
                 // Shoot the projectile
-                if (attackType != null && shotPoint != null)
+                while (attackType2 != null && shotPoint0 != null && shortAttackCounter > 0)
                 {
-                    Instantiate(attackType, shotPoint.position, shotPoint.rotation);
+                    yield return new WaitForSeconds(shortAttackTimer);
+                    attacked = false;
+                    if (attackSide == 0 && attacked == false)
+                    {
+                        Instantiate(attackType2, shotPoint1.position, shotPoint1.rotation);
+                        attackSide = 1;
+                        attacked = true;
+                        shortAttackCounter--;
+                    }
+                    if (attackSide == 1 && attacked == false)
+                    {
+                        Instantiate(attackType2, shotPoint2.position, shotPoint2.rotation);
+                        attackSide = 0;
+                        attacked = true;
+                        shortAttackCounter--;
+                    }
                 }
 
                 // PUT ARMS BACK DOWN IMMEDIATELY AFTER SHOOTING!
@@ -153,8 +178,9 @@ public class MonkeyAI : MonoBehaviour, IDamageable
                 // Wait to recover on the ground (with arms already down)
                 yield return new WaitForSeconds(duration);
 
+
                 // Unlock movement
-                isAttacking = false;
+                
             }
         }
     }
