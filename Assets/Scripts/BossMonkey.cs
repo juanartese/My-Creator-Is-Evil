@@ -44,6 +44,10 @@ public class BossMonkey : MonoBehaviour, IDamageable
     [Tooltip("Optional: Drag your small robot prefab here to spawn backup at 50% HP.")]
     public GameObject minionPrefab;
     public int minionSpawnCount = 2;
+    [Tooltip("Optional: Drag your DroneRoot prefab here to spawn aerial backup at 50% HP.")]
+    public GameObject dronePrefab;
+    public int droneSpawnCount = 1;
+
 
     [Header("Optional Boss UI & Room Unlock")]
     public Slider bossHealthBar;
@@ -265,7 +269,7 @@ public class BossMonkey : MonoBehaviour, IDamageable
             roarSound.PlayOneShot(roarSound.clip);
         }
 
-        // Spawn backup robots to the left and right of the boss
+        // Spawn backup ground robots to the left and right of the boss
         if (minionPrefab != null)
         {
             for (int i = 0; i < minionSpawnCount; i++)
@@ -275,7 +279,20 @@ public class BossMonkey : MonoBehaviour, IDamageable
                 Instantiate(minionPrefab, spawnPos, Quaternion.identity);
             }
         }
+
+        // Spawn backup drones hovering above the boss
+        if (dronePrefab != null)
+        {
+            for (int i = 0; i < droneSpawnCount; i++)
+            {
+                float side = (i % 2 == 0) ? 1f : -1f;
+                float offset = (droneSpawnCount == 1) ? 0f : side * 3.5f;
+                Vector3 spawnPos = transform.position + (transform.right * offset) + (Vector3.up * 3.5f);
+                Instantiate(dronePrefab, spawnPos, Quaternion.identity);
+            }
+        }
     }
+
 
     public void TakeDamage(int amount)
     {

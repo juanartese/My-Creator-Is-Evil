@@ -5157,7 +5157,7 @@ MonoBehaviour:
   speed: 8
   turnSpeed: 8
   player: {fileID: 0}
-  activeDistance: 25
+  activeDistance: 40
   attackRange: 3
   damageAmount: 25
   damageCooldown: 1.5
